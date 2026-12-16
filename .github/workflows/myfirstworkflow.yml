@@ -5,7 +5,7 @@ on: push
 jobs:
   job1:
     name: abby
-    runs-on: ubuntu-lastest
+    runs-on: ubuntu-latest
     steps:
       - name: running command in job1
         run: echo "hi this is my first data workflow"
@@ -29,7 +29,7 @@ jobs:
   job3:
     name: kemmy
     needs: job1
-    runs-on: ubuntu-lastest
+    runs-on: ubuntu-latest
     steps:
       - name: jobs with single dependency
         run: sleep 10
@@ -37,7 +37,7 @@ jobs:
   job4:
     name: eti
     needs: [job1, job2, job3]
-    runs-on: ubuntu-lastest
+    runs-on: ubuntu-latest
     steps: 
       - name: jobs for multiple dependencies
         run: 10   
