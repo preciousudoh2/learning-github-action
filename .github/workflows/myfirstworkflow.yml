@@ -14,17 +14,17 @@ jobs:
       - name: calling sleep
         run: sleep 20
 
-   job2:
-     name: david
-     runs-on: ubuntu-latest
-     steps:
-       - name: checking the hostname for runner
-         run: hostname
-       - name: running multiple commands
-         run: |
-           echo "hi from barbados"
-           sleep 20
-           echo "current is date"
+  job2:
+    name: david
+    runs-on: ubuntu-latest
+    steps:
+      - name: checking the hostname for runner
+        run: hostname
+      - name: running multiple commands
+        run: |
+          echo "hi from barbados"
+          echo "current is date"
+          sleep 20
            
            
   
