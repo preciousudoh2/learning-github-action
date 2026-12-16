@@ -2,3 +2,12 @@ name: my first workflow
 # to get tigger on every push
 on: push
 
+jobs:
+  job1:
+    name: abby
+    runs-on: ubuntu-lastest
+    steps:
+      - name: running command in job1
+        run: echo "hi this is my first data workflow"
+      - name: checking os release for github hostest runner
+        run: cat /etc/os-release
