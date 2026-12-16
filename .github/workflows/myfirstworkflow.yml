@@ -40,5 +40,5 @@ jobs:
     runs-on: ubuntu-lastest
     steps: 
       - name: jobs for multiple dependencies
-      - run: 10   
+        run: 10   
            
