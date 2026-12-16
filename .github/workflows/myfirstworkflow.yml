@@ -11,3 +11,20 @@ jobs:
         run: echo "hi this is my first data workflow"
       - name: checking os release for github hostest runner
         run: cat /etc/os-release
+      - name: calling sleep
+        run: sleep 20
+
+   job2:
+     name: david
+     runs-on: ubuntu-latest
+     steps:
+       - name: checking the hostname for runner
+         run: hostname
+       - name: running multiple commands
+         run: |
+           echo "hi from barbados"
+           sleep 20
+           echo "current is date"
+           
+           
+  
