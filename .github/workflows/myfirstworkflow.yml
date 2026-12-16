@@ -25,6 +25,20 @@ jobs:
           echo "hi from barbados"
           echo "current is date"
           sleep 20
+
+  job3:
+    name: kemmy
+    needs: job1
+    runs-on: ubuntu-lastest
+    steps:
+      - name: jobs with single dependency
+        run: sleep 10
            
+  job4:
+    name: eti
+    needs: [job1, job2, job3]
+    runs-on: ubuntu-lastest
+    steps: 
+      - name: jobs for multiple dependencies
+      - run: 10   
            
-  
