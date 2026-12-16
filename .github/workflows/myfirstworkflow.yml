@@ -1,1 +1,4 @@
+name: my first workflow
+# to get tigger on every push
+on: push
 
