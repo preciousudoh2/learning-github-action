@@ -2,7 +2,7 @@ name: my first workflow
 # to get tigger on every push
 on: 
   schedule: 
-    - cron: "5 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     
