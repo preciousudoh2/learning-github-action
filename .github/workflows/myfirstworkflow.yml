@@ -41,7 +41,7 @@ jobs:
       - name: upload from multiple path with exclusion
         uses: actions/upload-artifact@v7
         with:
-          name: multiple_path 
+          name: multiple_path_exclusion
           path: |
             ./myartifact.txt
             artifacts/
