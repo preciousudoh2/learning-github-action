@@ -17,10 +17,32 @@ jobs:
       - name: step 3
         run: |
           echo 'pwd' >> myartifact.txt
-          ls -ltr
-          hostname
+          mkdir artifacts
+          echo 'ls -ltr' >> artifacts/list.txt
+          echo 'hostname' >> artifacts/hostname.txt
       - name: upload single file
         uses: actions/upload-artifact@v7
         with:
           name: single_file
           path: ./myartifact.txt
+      - name: upload from directory
+        uses: actions/upload-artifact@v7
+        with:
+          name: directory_artifacts
+          path: artifacts/
+      - name: upload from multiple path
+        uses: actions/upload-artifact@v7
+        with:
+          name: multiple_path
+          path: |
+            ./myartifact.txt
+            artifacts/
+
+      - name: upload from multiple path with exclusion
+        uses: actions/upload-artifact@v7
+        with:
+          name: multiple_path 
+          path: |
+            ./myartifact.txt
+            artifacts/
+            !**/hostname.txt
