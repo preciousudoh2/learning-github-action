@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - feature-*
+  pull request:
+    branches:
+      - main
 
 jobs:
   job1:
