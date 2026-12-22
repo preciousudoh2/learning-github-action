@@ -22,7 +22,7 @@ jobs:
           pwd
           ls -ltr 
           hostname
-          
+
       - name: step 2 checkout
         uses: actions/checkout@v7
       - name: step 3
@@ -56,4 +56,14 @@ jobs:
           echo "[INFO]once deployment is accessible on port $APP_PORT"
       - name: referring repository secrets
         run: echo "[INFO] application password is ${{ secrets.APP_PASSWORD }}"
- 
+  job3: 
+    name: job3
+    runs-on: ubuntu-latest
+    steps:
+      - name: referring context or in-built variables
+        run: |
+          echo "[INFO] triggered by ${{ github.event_name }}" 
+          echo "[INFO] new changes are added by ${{ github.actor }} in ${{ github.ref_name }} branch"
+          echo "[INFO] current step is running on ${{ runner.os }}"
+          echo "[info] current JOB_ID is ${{ github.job }}"
+          echo "[INFO] current JOB_ID is ${{ job.check_run_id }}"
