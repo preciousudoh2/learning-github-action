@@ -20,8 +20,9 @@ jobs:
       - name: step 1
         run: |
           pwd
-          ls -ltr
+          ls -ltr 
           hostname
+          
       - name: step 2 checkout
         uses: actions/checkout@v7
       - name: step 3
@@ -53,4 +54,6 @@ jobs:
         run: |
           echo "[INFO]running deployment for $ENV_TYPE with user $APP_USER"
           echo "[INFO]once deployment is accessible on port $APP_PORT"
+      - name: referring repository secrets
+        run: echo "[INFO] application password is ${{ secrets.APP_PASSWORD }}"
  
