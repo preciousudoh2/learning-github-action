@@ -65,5 +65,5 @@ jobs:
           echo "[INFO] triggered by ${{ github.event_name }}" 
           echo "[INFO] new changes are added by ${{ github.actor }} in ${{ github.ref_name }} branch"
           echo "[INFO] current step is running on ${{ runner.os }}"
-          echo "[info] current JOB_ID is ${{ github.job }}"
+          echo "[info] current JOB_NAME is ${{ github.job }}"
           echo "[INFO] current JOB_ID is ${{ job.check_run_id }}"
