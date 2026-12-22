@@ -6,6 +6,10 @@ on:
       - main
       - feature-*
   pull_request:
+env:
+  ENV_TYPE: dev
+  APP_USER: abby 
+  APP_PORT: 80 
 
 
 jobs:
@@ -45,10 +49,8 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: single_file
-      - name: checking current directory post dowload
+      - name: referring environment variables
         run: |
-          pwd        
-          ls -ltr
-      - name: step for pr demo
-        run: exit 0
+          echo "[INFO]running deployment for $ENV_TYPE with user $APP_USER"
+          echo "[INFO]once deployment is accessible on port $APP_PORT"
  
