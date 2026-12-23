@@ -67,3 +67,27 @@ jobs:
           echo "[INFO] current step is running on ${{ runner.os }}"
           echo "[info] current JOB_NAME is ${{ github.job }}"
           echo "[INFO] current JOB_ID is ${{ job.check_run_id }}"
+
+  staging:
+    name: STAGE deployment        
+    runs-on: ubuntu-latest
+    steps: 
+      - name: referring environment variables
+        run: echo "running environment variables on ${{vars.HOST}} using {{vars.USER}}."
+        name: referring environment secrets
+        run: echo "password for user {{vars.USER}} is {{secrets.PASSWORD}}."
+
+  environment:
+    name: STAGING
+
+  production:
+    name: PRODUCTION deployment        
+    runs-on: ubuntu-latest
+    steps: 
+      - name: referring environment variables
+        run: echo "running environment variables on ${{vars.HOST}} using {{vars.USER}}."
+        name: referring environment secrets
+        run: echo "password for user {{vars.USER}} is {{secrets.PASSWORD}}."
+
+  environment:
+    name: PRODUCTION
