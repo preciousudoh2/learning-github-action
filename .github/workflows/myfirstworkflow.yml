@@ -77,8 +77,8 @@ jobs:
       - name: referring environment secrets
         run: echo "password for user {{vars.USER}} is {{secrets.PASSWORD}}."
 
-  environment:
-    name: STAGING
+    environment:
+      name: STAGING
 
   production:
     name: PRODUCTION deployment        
@@ -89,5 +89,5 @@ jobs:
       - name: referring environment secrets
         run: echo "password for user {{vars.USER}} is {{secrets.PASSWORD}}."
 
-  environment:
-    name: PRODUCTION
+    environment:
+      name: PRODUCTION
