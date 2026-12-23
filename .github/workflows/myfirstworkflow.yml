@@ -79,7 +79,7 @@ jobs:
 
     environment:
       name: STAGING
-    if: github.head_ref == 'refs/head/feature'
+    if: github.head_ref == 'feature'
     
 
   production:
