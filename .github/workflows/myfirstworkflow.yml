@@ -79,7 +79,7 @@ jobs:
 
     environment:
       name: STAGING
-    if: github.ref == 'refs/pull/2/merge'
+    if: github.head_ref == 'refs/head/feature'
     
 
   production:
