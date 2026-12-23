@@ -75,7 +75,7 @@ jobs:
       - name: referring environment variables
         run: echo "running environment variables on ${{ vars.HOST }} using ${{ vars.USER }}."
       - name: referring environment secrets
-        run: echo "password for user {{vars.USER}} is {{secrets.PASSWORD}}."
+        run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}."
 
     environment:
       name: STAGING
