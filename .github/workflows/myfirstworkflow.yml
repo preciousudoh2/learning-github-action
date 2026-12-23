@@ -6,6 +6,10 @@ on:
       - main
       - feature-*
   pull_request:
+env:
+  ENV_TYPE: dev
+  APP_USER: abby 
+  APP_PORT: 80 
 
 
 jobs:
@@ -16,8 +20,9 @@ jobs:
       - name: step 1
         run: |
           pwd
-          ls -ltr
+          ls -ltr 
           hostname
+
       - name: step 2 checkout
         uses: actions/checkout@v7
       - name: step 3
@@ -45,10 +50,47 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: single_file
-      - name: checking current directory post dowload
+      - name: referring environment variables
         run: |
-          pwd        
-          ls -ltr
-      - name: step for pr demo
-        run: exit 0
- 
+          echo "[INFO]running deployment for $ENV_TYPE with user $APP_USER"
+          echo "[INFO]once deployment is accessible on port $APP_PORT"
+      - name: referring repository secrets
+        run: echo "[INFO] application password is ${{ secrets.APP_PASSWORD }}"
+  job3: 
+    name: job3
+    runs-on: ubuntu-latest
+    steps:
+      - name: referring context or in-built variables
+        run: |
+          echo "[INFO] triggered by ${{ github.event_name }}" 
+          echo "[INFO] new changes are added by ${{ github.actor }} in ${{ github.ref_name }} branch"
+          echo "[INFO] current step is running on ${{ runner.os }}"
+          echo "[info] current JOB_NAME is ${{ github.job }}"
+          echo "[INFO] current JOB_ID is ${{ job.check_run_id }}"
+
+  staging:
+    name: STAGE deployment        
+    runs-on: ubuntu-latest
+    steps: 
+      - name: referring environment variables
+        run: echo "running environment variables on ${{ vars.HOST }} using ${{ vars.USER }}."
+      - name: referring environment secrets
+        run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}."
+
+    environment:
+      name: STAGING
+    if: github.head_ref == 'feature'
+    
+
+  production:
+    name: PRODUCTION deployment        
+    runs-on: ubuntu-latest
+    steps: 
+      - name: referring environment variables
+        run: echo "running environment variables on ${{ vars.HOST }} using ${{ vars.USER }}."
+      - name: referring environment secrets
+        run: echo "password for user ${{ vars.USER }} is ${{ secrets.PASSWORD }}."
+
+    environment:
+      name: PRODUCTION
+    if: github.ref == 'refs/head/main'
