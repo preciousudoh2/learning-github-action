@@ -79,6 +79,8 @@ jobs:
 
     environment:
       name: STAGING
+    if: github.ref == 'refs/pull/2/merge'
+    
 
   production:
     name: PRODUCTION deployment        
@@ -91,3 +93,4 @@ jobs:
 
     environment:
       name: PRODUCTION
+    if: github.ref == 'refs/head/main'
