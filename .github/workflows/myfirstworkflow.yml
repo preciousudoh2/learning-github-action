@@ -74,7 +74,7 @@ jobs:
     steps: 
       - name: referring environment variables
         run: echo "running environment variables on ${{vars.HOST}} using {{vars.USER}}."
-        name: referring environment secrets
+      - name: referring environment secrets
         run: echo "password for user {{vars.USER}} is {{secrets.PASSWORD}}."
 
   environment:
@@ -86,7 +86,7 @@ jobs:
     steps: 
       - name: referring environment variables
         run: echo "running environment variables on ${{vars.HOST}} using {{vars.USER}}."
-        name: referring environment secrets
+      - name: referring environment secrets
         run: echo "password for user {{vars.USER}} is {{secrets.PASSWORD}}."
 
   environment:
