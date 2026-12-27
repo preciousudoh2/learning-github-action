@@ -49,11 +49,11 @@ jobs:
       - name: initialize codeql
         uses: github/codeql-action/init@v3
         with:
-        languages: ${{ matrix.language }}
+          language: ${{ matrix.language }}
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
         with:
-        category: 'secruity'
+          category: 'secruity'
 
           
       
