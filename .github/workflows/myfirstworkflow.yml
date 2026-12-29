@@ -25,7 +25,7 @@ jobs:
       - name: run unit tests
         run: | 
           mkdir reports/
-          pytest --junitxml=reports/unit-test-results.xml --cov=. --cov-report=xml --cov-report=term-missing -v
+          pytest --junitxml=reports/unit-test-results.xml --cov=. --cov-report=xml:reports/coverage.xml --cov-report=term-missing -v
 
       - name: upload code coverage report
         uses: actions/upload-artifact@v7
@@ -58,10 +58,16 @@ jobs:
   sonarqube:
     name: SonarQube
     runs-on: ubuntu-latest
+    needs: unit_tests
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+      - name: download code coverage report
+        uses: actions/download-artifact@v8
+        with:
+          name: unit-test-report
+          path: reports/
       - name: Cache SonarQube packages
         uses: actions/cache@v6
         with:
